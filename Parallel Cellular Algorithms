@@ -1,0 +1,32 @@
+
+import time
+import random
+
+# Create cellular automata grid
+grid = [random.randint(0, 1) for i in range(20)]
+
+# Divide grid among 4 processors
+processors = [[], [], [], []]
+
+# Dynamic load balancing
+for i in range(len(grid)):
+    p = min(range(4), key=lambda x: len(processors[x]))
+    processors[p].append(grid[i])
+
+# Execute cellular automata
+start = time.time()
+
+for p in range(4):
+    for cell in processors[p]:
+        if cell == 1:
+            result = 0
+        else:
+            result = 1
+
+    print("Processor", p + 1, "processed:", len(processors[p]), "cells")
+
+end = time.time()
+
+print("\nOriginal Grid:", grid)
+print("Execution Time:", end - start, "seconds")
+print("Load Balancing Completed")
