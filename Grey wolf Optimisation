@@ -1,0 +1,50 @@
+
+import numpy as np
+
+# Sample dataset
+X = np.array([
+    [1, 2, 3],
+    [2, 3, 4],
+    [3, 4, 5],
+    [4, 5, 6],
+    [5, 6, 7]
+])
+
+y = np.array([0, 0, 1, 1, 1])
+
+# Initialize wolves
+wolves = np.random.randint(0, 2, (4, 3))
+
+# Fitness function
+def fitness(wolf):
+    selected = np.where(wolf == 1)[0]
+
+    if len(selected) == 0:
+        return 999
+
+    score = 0
+    for i in selected:
+        score += np.mean((X[:, i] - y) ** 2)
+
+    return score / len(selected)
+
+# Grey Wolf Optimization
+for iteration in range(10):
+
+    scores = [fitness(w) for w in wolves]
+
+    alpha = wolves[np.argmin(scores)]
+
+    for i in range(4):
+        for j in range(3):
+            if np.random.rand() < 0.5:
+                wolves[i][j] = alpha[j]
+            else:
+                wolves[i][j] = np.random.randint(0, 2)
+
+# Find best wolf
+best = wolves[np.argmin([fitness(w) for w in wolves])]
+
+print("Best Features:", best)
+print("Best Fitness:", fitness(best))
+print("Selected Feature Count:", sum(best))
