@@ -1,0 +1,64 @@
+
+import random
+import matplotlib.pyplot as plt
+
+# Start and goal
+start = (0, 0)
+goal = (10, 10)
+
+# Obstacles
+obstacles = [(3, 3), (5, 5), (7, 7)]
+
+# Fitness function
+def fitness(x, y):
+    distance = ((goal[0]-x)**2 + (goal[1]-y)**2)**0.5
+
+    penalty = 0
+
+    for ox, oy in obstacles:
+        d = ((x-ox)**2 + (y-oy)**2)**0.5
+
+        if d < 1.5:
+            penalty += 100
+
+    return distance + penalty
+
+# Initialize particles
+particles = [
+    [random.randint(0, 10), random.randint(0, 10)]
+    for i in range(10)
+]
+
+best = particles[0]
+
+# PSO algorithm
+for iteration in range(20):
+
+    for p in particles:
+        if fitness(p[0], p[1]) < fitness(best[0], best[1]):
+            best = p.copy()
+
+    for p in particles:
+        p[0] += (best[0] - p[0]) // 2
+        p[1] += (best[1] - p[1]) // 2
+
+    print("Iteration:", iteration + 1, "Best:", best)
+
+print("\nBest Robot Position:", best)
+
+# Plot
+plt.scatter(*start, color="green", label="Start")
+plt.scatter(*goal, color="red", label="Goal")
+
+for ox, oy in obstacles:
+    plt.scatter(ox, oy, color="black")
+
+plt.plot([start[0], best[0], goal[0]],
+         [start[1], best[1], goal[1]], "b-", label="Path")
+
+plt.title("Robot Path Planning Using PSO")
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.legend()
+plt.grid()
+plt.show()
