@@ -1,0 +1,62 @@
+
+import random
+import matplotlib.pyplot as plt
+
+# Start and goal positions
+start = 0
+goal = 10
+
+# Fitness function
+def fitness(path):
+    distance = abs(goal - path)
+    return 1 / (1 + distance)
+
+# Initial population
+population = [random.randint(0, 10) for i in range(10)]
+
+# Genetic Algorithm
+for generation in range(20):
+
+    # Selection
+    population.sort(key=fitness, reverse=True)
+
+    # Best solution
+    best = population[0]
+
+    print("Generation:", generation + 1,
+          "Best Position:", best)
+
+    # New population
+    new_population = population[:2]
+
+    while len(new_population) < 10:
+
+        parent1 = random.choice(population[:5])
+        parent2 = random.choice(population[:5])
+
+        # Crossover
+        child = (parent1 + parent2) // 2
+
+        # Mutation
+        if random.random() < 0.2:
+            child = random.randint(0, 10)
+
+        new_population.append(child)
+
+    population = new_population
+
+# Final result
+best = max(population, key=fitness)
+
+print("\nOptimal Robot Position:", best)
+print("Goal Position:", goal)
+
+# Plot result
+plt.plot([start, best], [0, 0], 'bo-')
+plt.scatter(goal, 0, color='red', label='Goal')
+plt.xlabel("Robot Position")
+plt.ylabel("Movement")
+plt.title("Genetic Algorithm Robot Path Optimization")
+plt.legend()
+plt.grid()
+plt.show()
