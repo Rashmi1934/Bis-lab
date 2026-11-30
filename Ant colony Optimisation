@@ -1,0 +1,67 @@
+
+import random
+
+# Distance between 5 locations
+distance = [
+    [0, 2, 4, 6, 8],
+    [2, 0, 3, 5, 7],
+    [4, 3, 0, 2, 4],
+    [6, 5, 2, 0, 3],
+    [8, 7, 4, 3, 0]
+]
+
+# Initial pheromone
+pheromone = [[1]*5 for i in range(5)]
+
+best_route = []
+best_distance = float('inf')
+
+# Ant Colony Optimization
+for iteration in range(20):
+
+    for ant in range(5):
+
+        route = [0]
+        remaining = [1, 2, 3, 4]
+
+        while remaining:
+
+            current = route[-1]
+
+            # Select nearest customer
+            next_city = min(
+                remaining,
+                key=lambda city:
+                distance[current][city] /
+                pheromone[current][city]
+            )
+
+            route.append(next_city)
+            remaining.remove(next_city)
+
+        route.append(0)
+
+        # Calculate distance
+        total = 0
+
+        for i in range(len(route)-1):
+            total += distance[route[i]][route[i+1]]
+
+        # Find best route
+        if total < best_distance:
+            best_distance = total
+            best_route = route.copy()
+
+        # Update pheromone
+        for i in range(len(route)-1):
+            a = route[i]
+            b = route[i+1]
+            pheromone[a][b] += 1 / total
+
+    # Evaporation
+    for i in range(5):
+        for j in range(5):
+            pheromone[i][j] *= 0.5
+
+print("Best Route:", best_route)
+print("Minimum Distance:", best_distance)
