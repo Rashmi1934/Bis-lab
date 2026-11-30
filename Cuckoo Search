@@ -1,0 +1,28 @@
+import numpy as np
+from sklearn.neural_network import MLPRegressor
+
+# Generate sample data
+X = np.random.rand(100, 3)
+y = X[:, 0] + X[:, 1] + X[:, 2]
+
+# Train a simple neural network (CNN-like prediction model)
+model = MLPRegressor(hidden_layer_sizes=(10, 5), max_iter=1000)
+model.fit(X, y)
+
+# Cuckoo Search optimization (simplified)
+best_solution = np.random.rand(3)
+best_value = model.predict([best_solution])[0]
+
+for i in range(100):
+    new_solution = np.random.rand(3)
+    new_value = model.predict([new_solution])[0]
+
+    if new_value < best_value:
+        best_solution = new_solution
+        best_value = new_value
+
+print("Best SAW Filter Parameters:")
+print(best_solution)
+
+print("Optimized Value:")
+print(best_value)
